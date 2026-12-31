@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="gu">
 <head>
   <meta charset="UTF-8" />
@@ -62,6 +62,14 @@
     </defs>
   </svg>
 
+  <!-- ===== TAP TO OPEN ===== -->
+  <div class="tap-gate" id="tapGate" role="dialog" aria-label="Invitation cover">
+    <div class="tg-frame">
+      <img src="assets/invite.jpg" alt="Wedding invitation cover" width="756" height="1344" />
+      <button class="tg-hit" id="tapBtn" type="button" aria-label="Open your invitation"></button>
+    </div>
+  </div>
+
   <!-- ===== NAV ===== -->
   <nav class="nav" id="nav" aria-label="Sections">
     <img class="brand" src="assets/logo.png" alt="AJ">
@@ -74,7 +82,14 @@
     <button class="lang" data-lang-toggle type="button" aria-label="Change language">EN</button>
   </nav>
 
-  <button id="musicBtn" class="fab" title="Music" aria-label="Toggle music" hidden>♪</button>
+  <button id="musicBtn" class="fab" title="Music" aria-label="Toggle music">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor" fill-opacity=".15"/>
+      <g class="ic-off"><path d="M16 9.5l5 5M21 9.5l-5 5"/></g>
+      <g class="ic-on"><path d="M15.5 9.2a4 4 0 0 1 0 5.6M18.3 6.8a7.5 7.5 0 0 1 0 10.4"/></g>
+    </svg>
+  </button>
+  <span id="musicToast" class="music-toast" role="status" aria-live="polite"></span>
   <div id="petals" aria-hidden="true"></div>
 
   <main>
@@ -94,25 +109,33 @@
           <span data-t="shloka1"></span>
           <span data-t="shloka2"></span>
         </div>
-        <img class="arch" src="assets/m-arch.jpg" alt="Ganesha in the palace arch" width="1070" height="940" />
-        <h1 class="shubh foil" data-t="shubhVivah"></h1>
-        <p class="hero-date" id="heroDate"></p>
-        <p class="hero-samvat" id="heroSamvat"></p>
-        <p class="hero-place" id="heroPlace"></p>
-        <div class="divider" aria-hidden="true"><svg><use href="#lotus"/></svg></div>
-        <p class="hero-guest" id="heroGuest" hidden></p>
-        <div class="couple">
-          <p class="who" id="groomName"></p>
-          <p class="amp" data-t="shubhLagan"></p>
-          <p class="who" id="brideName"></p>
-        </div>
-        <div class="row">
+        <div class="jh hero-card">
+          <svg class="cusp" aria-hidden="true"><use href="#cusp"/></svg>
+          <p class="hero-guest" id="heroGuest" hidden></p>
+          <p class="hero-invite" id="heroInvite"></p>
+        </div>        <div class="row">
           <a href="#events" class="btn" data-t="seeEvents"></a>
           <a href="#venue" class="btn ghost" data-t="seeVenue"></a>
         </div>
       </div>
     </header>
     <div class="lotus-band" aria-hidden="true"></div>
+
+    <!-- ===== COUNTDOWN ===== -->
+    <section class="section mist center reveal" id="countdown">
+      <p class="eyebrow" data-t="cdEyebrow"></p>
+      <h2 class="foil" data-t="cdTitle"></h2>
+      <div class="timer" role="timer" aria-live="off">
+        <div><b id="cdDays">--</b><span data-t="days"></span></div>
+        <div><b id="cdHours">--</b><span data-t="hours"></span></div>
+        <div><b id="cdMins">--</b><span data-t="mins"></span></div>
+        <div><b id="cdSecs">--</b><span data-t="secs"></span></div>
+      </div>
+      <div class="row">
+        <button class="btn ghost" id="calBtn" type="button" data-t="addCal"></button>
+        <button class="btn ghost" id="shareBtn" type="button" data-t="share"></button>
+      </div>
+    </section>
 
     <!-- ===== INVITATION TEXT ===== -->
     <section class="section floor reveal" id="invite">
@@ -134,22 +157,6 @@
           </div>
         </div>
         <p class="invite-text" id="inviteText"></p>
-      </div>
-    </section>
-
-    <!-- ===== COUNTDOWN ===== -->
-    <section class="section mist center reveal" id="countdown">
-      <p class="eyebrow" data-t="cdEyebrow"></p>
-      <h2 class="foil" data-t="cdTitle"></h2>
-      <div class="timer" role="timer" aria-live="off">
-        <div><b id="cdDays">--</b><span data-t="days"></span></div>
-        <div><b id="cdHours">--</b><span data-t="hours"></span></div>
-        <div><b id="cdMins">--</b><span data-t="mins"></span></div>
-        <div><b id="cdSecs">--</b><span data-t="secs"></span></div>
-      </div>
-      <div class="row">
-        <button class="btn ghost" id="calBtn" type="button" data-t="addCal"></button>
-        <button class="btn ghost" id="shareBtn" type="button" data-t="share"></button>
       </div>
     </section>
 

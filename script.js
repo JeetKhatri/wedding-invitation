@@ -1,4 +1,4 @@
-/* =====================================================================
+﻿/* =====================================================================
    EDIT THIS BLOCK — all invitation content lives here (Gujarati + English)
    ===================================================================== */
 const CONFIG = {
@@ -20,6 +20,10 @@ const CONFIG = {
   },
   place: { gu: "સાઉથ બોપલ, અમદાવાદ", en: "South Bopal, Ahmedabad" },
 
+  heroInvite: {
+    gu: "શ્રી ગૌતમભાઈ ખત્રી તથા અ.સૌ. અંજનાબેન ખત્રી, તેમના લાડકવાયા પુત્ર જીતના માંગલિક પ્રસંગોમાં આપની ઉપસ્થિતિ અને આશીર્વાદ માટે સ્નેહભર્યું આમંત્રણ પાઠવે છે.",
+    en: "Mr. Gautam Khatri & Mrs. Anjana Khatri cordially request the honour of your presence and blessings at the pre wedding Auspicious ceremonies of their beloved son Jeet."
+  },
   blessing: {
     gu: "શ્રી હિંગળાજ માતાજીની અસીમ કૃપાથી અને વડીલોના આશીર્વાદથી",
     en: "By the boundless grace of Shri Hinglaj Mataji and the blessings of our elders"
@@ -63,7 +67,7 @@ const CONFIG = {
   days: [
     {
       date: { gu: "સોમવાર · તા. ૨૫-૧-૨૦૨૭", en: "Monday · 25 January 2027" },
-      title: { gu: "સ્નેહબંધન પ્રસંગે માંગલિક કાર્યો", en: "Auspicious ceremonies" },
+      title: { gu: "સ્નેહબંધન પ્રસંગે માંગલિક કાર્યો", en: "Auspicious Events" },
       sub: { gu: "વિક્રમ સંવત ૨૦૮૩ ના પોષ વદ ચોથ", en: "Posh Vad Chauth · Vikram Samvat 2083" },
       venue: 0,
       events: [
@@ -152,7 +156,7 @@ const UI = {
     cdEyebrow: "The auspicious hour draws near", cdTitle: "Time until Hast Melap",
     days: "Days", hours: "Hours", mins: "Minutes", secs: "Seconds",
     addCal: "Add to calendar", share: "Share invitation", copied: "✓ Link copied",
-    evEyebrow: "On the joyous occasion", evTitle: "Auspicious ceremonies",
+    evEyebrow: "On the joyous occasion", evTitle: "Auspicious Events",
     veEyebrow: "How to reach us", veTitle: "Venue", veSub: "Scan the QR code or tap the button to open the map.",
     mapBtn: "↗ Get directions", scan: "Scan to open in Google Maps",
     faEyebrow: "With love", inviters: "Hosts", snehadhin: "With warm regards", tahuko: "Tahuko · little voices",
@@ -171,7 +175,7 @@ const UI = {
 const $ = (s) => document.querySelector(s);
 const $$ = (s) => [...document.querySelectorAll(s)];
 const params = new URLSearchParams(location.search);
-const guest = (params.get("guest") || "").trim().slice(0, 60);
+const guest = (params.get("to") || params.get("guest") || "").trim().slice(0, 60);
 const wed = new Date(CONFIG.weddingISO);
 
 let lang = params.get("lang") || localStorage.getItem("lang") || CONFIG.defaultLang;
@@ -202,12 +206,8 @@ function render() {
   });
 
   $("#monogram").textContent = CONFIG.monogram;
-  $("#heroDate").textContent = L(CONFIG.date);
-  $("#heroSamvat").textContent = L(CONFIG.samvat);
-  $("#heroPlace").textContent = L(CONFIG.place);
-  $("#groomName").textContent = chi(CONFIG.groom);
-  $("#brideName").textContent = chi(CONFIG.bride);
 
+  $("#heroInvite").textContent = L(CONFIG.heroInvite);
   $("#blessing").textContent = L(CONFIG.blessing);
   $("#groomParents").textContent = L(CONFIG.groomParents);
   $("#brideParents").textContent = L(CONFIG.brideParents);
@@ -309,10 +309,29 @@ $$("[data-lang-toggle]").forEach((b) => b.addEventListener("click", () => {
 
 /* ---------- Music ---------- */
 const bgm = $("#bgm"), mbtn = $("#musicBtn");
+const mtoast = $("#musicToast");
+let mtoastTimer;
+function musicToast(on) {
+  mtoast.textContent = on ? "Music on" : "Music off";
+  mtoast.classList.add("show");
+  clearTimeout(mtoastTimer);
+  mtoastTimer = setTimeout(() => mtoast.classList.remove("show"), 2000);
+}
 mbtn.onclick = () => {
-  if (bgm.paused) { bgm.play().then(() => mbtn.classList.add("playing")).catch(() => {}); }
-  else { bgm.pause(); mbtn.classList.remove("playing"); }
+  if (bgm.paused) { bgm.play().then(() => { mbtn.classList.add("playing"); musicToast(true); }).catch(() => {}); }
+  else { bgm.pause(); mbtn.classList.remove("playing"); musicToast(false); }
 };
+
+/* ---------- Tap to open (the tap lets the browser play music by default) ---------- */
+const tapGate = $("#tapGate");
+document.body.classList.add("locked");
+$("#tapBtn").addEventListener("click", () => {
+  tapGate.classList.add("opening");
+  document.body.classList.remove("locked");
+  scrollTo(0, 0);
+  bgm.play().then(() => { mbtn.classList.add("playing"); musicToast(true); }).catch(() => {});
+  setTimeout(() => tapGate.remove(), 1600);
+});
 
 /* ---------- Nav, reveal, petals ---------- */
 const nav = $("#nav");
