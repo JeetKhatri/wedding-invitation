@@ -2,7 +2,7 @@
    EDIT THIS BLOCK — all invitation content lives here (Gujarati + English)
    ===================================================================== */
 const CONFIG = {
-  defaultLang: "gu",                          // "gu" or "en" (guests can switch; also ?lang=en)
+  defaultLang: "en",                          // "gu" or "en" (guests can switch; also ?lang=en)
   monogram: "AJ",
   groom: { gu: "જીત", en: "Jeet" },
   bride: { gu: "અવનિ", en: "Avani" },
